@@ -2222,7 +2222,7 @@ export default function AdminDashboardPage() {
                   <label className="block font-bold text-gray-700 mb-1">Entrance Exam *</label>
                   <select
                     value={cutoffForm.entrance_exam || 'MAH MBA CET'}
-                    onChange={(e) => setCutoffForm({ ...cutoffForm, entrance_exam: e.target.value })}
+                    onChange={(e) => setCutoffForm({ ...cutoffForm, entrance_exam: e.target.value as 'MAH MBA CET' | 'CAT' | 'CMAT' | 'XAT' | 'MAT' | 'ATMA' })}
                     className="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white"
                   >
                     <option value="MAH MBA CET">MAH MBA CET</option>
