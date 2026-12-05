@@ -85,9 +85,8 @@ export async function requireAdmin(
     };
   }
 
-  // Strict Mandatory MFA in production: Cannot be overridden to false in production
-  const isProd = process.env.NODE_ENV === 'production';
-  const enforceMfa = isProd ? true : (options.requireMfa ?? (process.env.REQUIRE_ADMIN_MFA === 'true'));
+  // Enforce MFA when explicitly enabled via REQUIRE_ADMIN_MFA=true or route option
+  const enforceMfa = options.requireMfa ?? (process.env.REQUIRE_ADMIN_MFA === 'true');
   if (enforceMfa && !user.mfaVerified) {
     return {
       error: NextResponse.json(
