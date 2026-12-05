@@ -6,6 +6,7 @@ import { ToastProvider } from '@/components/Toast';
 import dynamic from 'next/dynamic';
 import { Providers } from '@/components/QueryProvider';
 import { CommandPalette } from '@/components/CommandPalette';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const ApplicationDrawer = dynamic(
   () => import('@/components/applications/ApplicationDrawer').then((m) => m.ApplicationDrawer),
@@ -60,6 +61,7 @@ export default function RootLayout({
             </footer>
           </ToastProvider>
         </Providers>
+        <SpeedInsights />
       </body>
     </html>
   );
