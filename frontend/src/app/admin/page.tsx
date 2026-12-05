@@ -2189,6 +2189,119 @@ export default function AdminDashboardPage() {
           </div>
         </div>
       )}
+      {isCutoffModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden border border-gray-200">
+            <div className="px-6 py-4 bg-gray-900 text-white flex items-center justify-between">
+              <div>
+                <h3 className="font-bold text-sm">Add Historical Cutoff</h3>
+                <p className="text-[11px] text-gray-300">7-Decimal CAP Round / Entrance Exam Percentile</p>
+              </div>
+              <button onClick={() => setIsCutoffModalOpen(false)} className="text-gray-400 hover:text-white text-lg font-bold">
+                ×
+              </button>
+            </div>
+            <form onSubmit={handleSaveCutoff} className="p-6 space-y-4 text-xs">
+              <div>
+                <label className="block font-bold text-gray-700 mb-1">College *</label>
+                <select
+                  value={selectedCollegeForCutoff}
+                  onChange={(e) => setSelectedCollegeForCutoff(e.target.value)}
+                  required
+                  className="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white"
+                >
+                  {colleges.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">Entrance Exam *</label>
+                  <select
+                    value={cutoffForm.entrance_exam || 'MAH MBA CET'}
+                    onChange={(e) => setCutoffForm({ ...cutoffForm, entrance_exam: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white"
+                  >
+                    <option value="MAH MBA CET">MAH MBA CET</option>
+                    <option value="CAT">CAT</option>
+                    <option value="CMAT">CMAT</option>
+                    <option value="XAT">XAT</option>
+                    <option value="MAT">MAT</option>
+                    <option value="ATMA">ATMA</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">Category *</label>
+                  <input
+                    type="text"
+                    required
+                    value={cutoffForm.category || 'OPEN'}
+                    onChange={(e) => setCutoffForm({ ...cutoffForm, category: e.target.value })}
+                    placeholder="OPEN / OBC / SC / EWS"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-300"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">CAP Round</label>
+                  <select
+                    value={cutoffForm.cap_round ?? 1}
+                    onChange={(e) => setCutoffForm({ ...cutoffForm, cap_round: Number(e.target.value) })}
+                    className="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white"
+                  >
+                    <option value={1}>Round 1</option>
+                    <option value={2}>Round 2</option>
+                    <option value={3}>Round 3</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">Quota / Candidature</label>
+                  <input
+                    type="text"
+                    value={cutoffForm.candidature_type || 'Maharashtra State'}
+                    onChange={(e) => setCutoffForm({ ...cutoffForm, candidature_type: e.target.value })}
+                    placeholder="Maharashtra State / All India"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-300"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block font-bold text-gray-700 mb-1">Percentile Cutoff *</label>
+                <input
+                  type="number"
+                  step="0.0000001"
+                  min={0}
+                  max={100}
+                  required
+                  value={cutoffForm.percentile_cutoff ?? ''}
+                  onChange={(e) => setCutoffForm({ ...cutoffForm, percentile_cutoff: Number(e.target.value) })}
+                  placeholder="99.9400000"
+                  className="w-full px-3 py-2 rounded-xl border border-gray-300 font-mono"
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsCutoffModalOpen(false)}
+                  className="px-4 py-2 rounded-xl border border-gray-300 font-bold text-gray-600"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-ttp-red text-white font-bold"
+                >
+                  Save Cutoff
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
       {isCycleModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden border border-gray-200">
