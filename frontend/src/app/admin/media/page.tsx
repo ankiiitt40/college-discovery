@@ -42,6 +42,7 @@ export default function MediaLibraryPage() {
   const [uploading, setUploading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [assets, setAssets] = useState<MediaAsset[]>([]);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
     fetchAssets();
@@ -261,6 +262,18 @@ export default function MediaLibraryPage() {
                 <div className="p-4 pt-2 border-t border-[#EFECE4] flex items-center justify-between text-[11px] text-[#6B7280]">
                   <span>{formatBytes(asset.size_bytes)}</span>
                   <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!asset.public_url) return;
+                        navigator.clipboard.writeText(asset.public_url);
+                        setCopiedId(asset.id);
+                        setTimeout(() => setCopiedId((prev) => (prev === asset.id ? null : prev)), 1800);
+                      }}
+                      className="font-bold text-[#172126] hover:text-[#123C35] hover:underline"
+                    >
+                      {copiedId === asset.id ? 'Copied!' : 'Copy URL'}
+                    </button>
                     <a
                       href={asset.public_url}
                       target="_blank"
