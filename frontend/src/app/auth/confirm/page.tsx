@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/client';
+import { getBrowserSupabaseClient } from '@/lib/supabase/browserClient';
 import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 function ConfirmEmailContent() {
@@ -25,7 +25,7 @@ function ConfirmEmailContent() {
 
       if (tokenHash && type) {
         try {
-          const supabase = createClient();
+          const supabase = getBrowserSupabaseClient();
           const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
           if (error) {
             setStatus('error');
