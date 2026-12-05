@@ -154,6 +154,13 @@ export default function MediaLibraryPage() {
               <option value="report">Report PDF</option>
               <option value="mentor">Mentor</option>
             </select>
+            <input
+              type="text"
+              value={uploadTarget}
+              onChange={(e) => setUploadTarget(e.target.value)}
+              placeholder={uploadCategory === 'mentor' ? 'Mentor name...' : 'College / Page name...'}
+              className="px-3 py-2.5 rounded-xl bg-white border border-[#E2DDD2] text-xs text-[#172126] outline-none w-40 sm:w-48"
+            />
             <label className="cursor-pointer px-4 py-2.5 rounded-xl bg-[#123C35] hover:bg-[#1B544B] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all">
               <Upload className="w-4 h-4 text-[#D9F36D]" />
               <span>{uploading ? 'Uploading...' : 'Upload New Media'}</span>
