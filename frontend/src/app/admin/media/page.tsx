@@ -120,7 +120,7 @@ export default function MediaLibraryPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#172126] p-6 sm:p-8">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#172126] px-6 pb-8 pt-28 sm:px-8 sm:pb-10 sm:pt-32">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Top Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#E2DDD2]">
