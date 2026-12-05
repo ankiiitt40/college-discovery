@@ -36,6 +36,7 @@ export default function MediaLibraryPage() {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [uploadCategory, setUploadCategory] = useState<string>('campus');
+  const [uploadTarget, setUploadTarget] = useState<string>('');
   const [uploadStatus, setUploadStatus] = useState('');
   const [uploadError, setUploadError] = useState('');
   const [uploading, setUploading] = useState(false);
@@ -75,6 +76,9 @@ export default function MediaLibraryPage() {
       const formData = new FormData();
       formData.append('file', file);
       formData.append('category', uploadCategory);
+      if (uploadTarget.trim()) {
+        formData.append('associated_page', uploadTarget.trim());
+      }
       formData.append('associatedPage', 'General');
 
       const res = await authFetch('/api/admin/media', {
