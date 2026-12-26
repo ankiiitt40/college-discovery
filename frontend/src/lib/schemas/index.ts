@@ -4,7 +4,7 @@ export const leadSubmissionSchema = z.object({
   fullName: z.string().min(2, 'Full name must be at least 2 characters').max(100),
   phone: z.string().min(10, 'Please enter a valid phone number').max(15),
   email: z.string().email('Please enter a valid email address').optional().or(z.literal('')),
-  collegeId: z.string().min(1, 'College identifier is required'),
+  collegeId: z.string().optional(),
   programmeId: z.string().optional(),
   cycleId: z.string().optional(),
   exam: z.string().optional(),
