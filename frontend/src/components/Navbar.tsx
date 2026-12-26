@@ -58,7 +58,9 @@ export function Navbar() {
     { href: '/colleges', label: 'Explore Colleges' },
     { href: '/open-applications', label: 'Applications' },
     { href: '/cap-admissions', label: 'CAP Hub' },
-    { href: '/#compare', label: 'Compare' },
+    { href: '/open-applications', label: 'Applications' },
+    { href: '/mentorship', label: 'Admission Counseling (FREE)' },
+    { href: '/#compare', label: 'College Comparison' },
   ];
 
   const getInitials = (name: string) => {
