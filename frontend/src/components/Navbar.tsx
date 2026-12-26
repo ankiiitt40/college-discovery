@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, ArrowUpRight, User, LogOut, LayoutDashboard, Bookmark, Layers, Settings, Shield, ChevronDown, Calculator, Compass, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowUpRight, User, LogOut, LayoutDashboard, Bookmark, Layers, Settings, Shield, ChevronDown, Calculator, Compass, Sparkles, GraduationCap } from 'lucide-react';
 import { authFetch } from '@/lib/authFetch';
 import { useToast } from '@/components/Toast';
 import { purgePrivateQueryCache } from '@/components/QueryProvider';
