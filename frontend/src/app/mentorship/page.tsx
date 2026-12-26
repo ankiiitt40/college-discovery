@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2, PhoneCall, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+import { CheckCircle2, PhoneCall, ShieldCheck, GraduationCap, ArrowRight } from 'lucide-react';
 
 const EXAMS = ['MAH MBA CET', 'CAT 2026', 'XAT 2026', 'CMAT', 'NMAT', 'SNAP', 'MAT', 'ATMA'];
 
@@ -56,7 +56,7 @@ export default function AdmissionCounselingPage() {
         <div className="lg:col-span-5 bg-[#123C35] text-white rounded-3xl p-8 flex flex-col justify-between shadow-xl">
           <div className="space-y-5">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D9F36D] text-[#123C35] text-[11px] font-black uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" /> Free Consultation
+              <GraduationCap className="w-3.5 h-3.5" /> Free Consultation
             </span>
             <h1 className="text-3xl font-extrabold leading-tight">
               Your dream college is <span className="text-[#D9F36D]">one form away.</span>
