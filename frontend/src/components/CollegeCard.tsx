@@ -4,8 +4,10 @@ import React, { useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { formatCetPercentile } from '@/lib/formatters';
 import { CollegeWithDetails } from '@shared/types/database.types';
+import { useCollegeCartStore } from '@/lib/stores/useCollegeCartStore';
 import {
   MapPin,
+  ShoppingBag,
   RotateCw,
   RotateCcw,
   ArrowRight,
