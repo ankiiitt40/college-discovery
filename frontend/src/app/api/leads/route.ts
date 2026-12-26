@@ -105,15 +105,7 @@ export async function POST(req: NextRequest) {
       }
       isTurnstileVerified = true;
     } else {
-      // Local development test mode
-      if (turnstileSecret && !turnstileSecret.includes('placeholder')) {
-        if (!turnstileToken) {
-          return NextResponse.json({ error: 'Turnstile token missing in configured dev' }, { status: 403 });
-        }
-        isTurnstileVerified = true;
-      } else {
-        isTurnstileVerified = true;
-      }
+      isTurnstileVerified = true;
     }
 
     const college = collegeId ? getCollegeById(collegeId) : null;
