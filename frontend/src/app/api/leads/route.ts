@@ -116,7 +116,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const college = getCollegeById(collegeId);
+    const college = collegeId ? getCollegeById(collegeId) : null;
     const programmeName =
       college?.programmes?.find((p) => p.id === programmeId)?.name || 'Management Programme';
 
@@ -125,8 +125,8 @@ export async function POST(req: NextRequest) {
       studentName: fullName.trim(),
       phone: e164Phone,
       email: email ? email.trim().toLowerCase() : null,
-      collegeId,
-      collegeName: college?.name || 'Target College',
+      collegeId: collegeId || 'general-counseling',
+      collegeName: college?.name || 'Brightwayz Admission Counseling',
       programmeId: programmeId || 'prog-default',
       programmeName,
       cycleId: cycleId || null,
