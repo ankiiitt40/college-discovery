@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { CheckCircle2, PhoneCall, ShieldCheck, GraduationCap, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 const EXAMS = ['MAH MBA CET', 'CAT 2026', 'XAT 2026', 'CMAT', 'NMAT', 'SNAP', 'MAT', 'ATMA'];
 
@@ -100,18 +101,26 @@ export default function AdmissionCounselingPage() {
               <p className="text-sm text-[#556960] max-w-md">
                 Thank you, <span className="font-bold text-[#172126]">{fullName}</span>. Our admission counselor will reach out to you on <span className="font-bold">{phone}</span> within 24 hours.
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSubmitted(false);
-                  setFullName('');
-                  setPhone('');
-                  setEmail('');
-                }}
-                className="px-5 py-2.5 rounded-xl bg-[#123C35] text-white text-xs font-bold"
-              >
-                Submit Another Request
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <Link
+                  href="/colleges"
+                  className="px-5 py-2.5 rounded-xl bg-[#D9F36D] text-[#123C35] text-xs font-extrabold hover:bg-[#c8e358] transition"
+                >
+                  Explore Colleges →
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setFullName('');
+                    setPhone('');
+                    setEmail('');
+                  }}
+                  className="px-5 py-2.5 rounded-xl bg-[#123C35] text-white text-xs font-bold"
+                >
+                  Submit Another Request
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
