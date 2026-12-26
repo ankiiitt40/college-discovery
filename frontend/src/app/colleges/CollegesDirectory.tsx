@@ -46,8 +46,8 @@ export function CollegesDirectory({ colleges }: CollegesDirectoryProps) {
   }));
 
   const getFee = (c: CollegeWithDetails) => c.programmes?.[0]?.total_fees_inr ?? 0;
-  const getAvg = (c: CollegeWithDetails) => c.programmes?.[0]?.placement_report?.average_ctc_lpa ?? 0;
-  const getHighest = (c: CollegeWithDetails) => c.programmes?.[0]?.placement_report?.highest_ctc_lpa ?? 0;
+  const getAvg = (c: CollegeWithDetails) => (c.programmes?.[0]?.placement_report as any)?.average_ctc_lpa ?? (c.programmes?.[0]?.placement_report as any)?.average_ctc ?? 0;
+  const getHighest = (c: CollegeWithDetails) => (c.programmes?.[0]?.placement_report as any)?.highest_ctc_lpa ?? (c.programmes?.[0]?.placement_report as any)?.highest_ctc ?? 0;
 
   const filteredColleges = colleges
     .filter((c) => {
