@@ -379,7 +379,7 @@ export function CollegeCard({
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#D9F36D] text-[#123C35] uppercase tracking-wider">
-                  TTP Editorial Review
+                  Editorial Review
                 </span>
               </div>
               <button

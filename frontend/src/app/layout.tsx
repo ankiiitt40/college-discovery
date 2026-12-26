@@ -12,9 +12,13 @@ const ApplicationDrawer = dynamic(
   () => import('@/components/applications/ApplicationDrawer').then((m) => m.ApplicationDrawer),
   { ssr: false }
 );
+const CollegeCartDrawer = dynamic(
+  () => import('@/components/cart/CollegeCartDrawer').then((m) => m.CollegeCartDrawer),
+  { ssr: false }
+);
 
 export const metadata: Metadata = {
-  title: 'The Top Percentile | Maharashtra MBA Admissions & CAP Cutoffs',
+  title: 'Brightwayz College Finder | Maharashtra MBA Admissions & CAP Cutoffs',
   description: 'Explore Maharashtra’s top MBA colleges. Compare verified placements, fee structures, 7-decimal cutoffs, and upcoming application deadlines.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://colleges.thetoppercentile.co.in'),
 };
@@ -33,6 +37,7 @@ export default function RootLayout({
             <MarqueeTicker />
             <CommandPalette />
             <ApplicationDrawer />
+            <CollegeCartDrawer />
             <main className="flex-1">{children}</main>
             
             {/* Single Premium Forest Green Footer across entire portal */}
@@ -40,9 +45,9 @@ export default function RootLayout({
               <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div className="flex items-center gap-3">
                   <div className="w-7 h-7 rounded-full bg-[#E32636] text-white text-xs font-black flex items-center justify-center">
-                    TTP
+                    BW
                   </div>
-                  <span className="text-sm font-bold tracking-tight">The Top Percentile</span>
+                  <span className="text-sm font-bold tracking-tight">Brightwayz</span>
                   <span className="text-xs text-slate-400">• Maharashtra MBA Discovery Portal</span>
                 </div>
 
@@ -56,7 +61,7 @@ export default function RootLayout({
                 </div>
               </div>
               <div className="max-w-7xl mx-auto pt-6 mt-6 border-t border-white/10 text-center sm:text-left text-[11px] text-slate-400">
-                © {new Date().getFullYear()} The Top Percentile. All rights reserved. Real data, zero commercial fabrication.
+                © {new Date().getFullYear()} Brightwayz. All rights reserved. Real data, zero commercial fabrication.
               </div>
             </footer>
           </ToastProvider>

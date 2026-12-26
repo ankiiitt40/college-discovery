@@ -170,7 +170,7 @@ export default async function HomePage() {
                     <path d="M3 3l7 18 3-7 7-3L3 3z" />
                   </svg>
                   <div className="px-3.5 py-2 rounded-xl bg-[#123C35] text-white text-[11px] font-bold shadow-forest-elevated border border-white/10 max-w-[200px]">
-                    <span className="text-[#D9F36D] block font-extrabold">TTP Mentor</span>
+                    <span className="text-[#D9F36D] block font-extrabold">Admission Counselor</span>
                     <span>100% verified cutoffs, zero marketing hype.</span>
                   </div>
                 </div>
@@ -621,7 +621,7 @@ export default async function HomePage() {
               OUR COMMITMENT
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#172126] tracking-tight">
-              Why TTP College Finder?
+              Why Brightwayz College Finder?
             </h2>
             <p className="text-sm text-[#6B7280]">
               Built by The Top Percentile team to give Maharashtra aspirants honest, transparent college data.
@@ -668,20 +668,18 @@ export default async function HomePage() {
               Have doubts about your score or choices?
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              Connect with senior TTP mentors on WhatsApp for personalized admission probability, fee analysis, and CAP round option form guidance.
+              Connect with our admission counselors for personalized admission probability, fee analysis, and CAP round option form guidance.
             </p>
           </div>
 
           <div className="flex-shrink-0">
-            <a
-              href="https://wa.me/919999999999?text=Hello%20TTP%20Team%2C%20I%20need%20expert%20guidance%20for%20MAH%20MBA%20CET%20and%20CAP%20Admissions"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/mentorship"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#D9F36D] text-[#123C35] font-black text-sm hover:bg-[#c8e358] transition-all shadow-md"
             >
-              <span>Talk to a Mentor on WhatsApp</span>
+              <span>Book Free 1-on-1 Counseling</span>
               <ArrowUpRight className="w-4 h-4 stroke-[3]" />
-            </a>
+            </Link>
           </div>
 
         </div>

@@ -77,10 +77,10 @@ export function Navbar() {
       <header className="pointer-events-auto w-full max-w-6xl rounded-[28px] bg-[#123C35]/95 backdrop-blur-xl border border-white/10 shadow-[0_16px_36px_-4px_rgba(18,60,53,0.4)] px-5 sm:px-8 py-3.5 transition-shadow duration-300">
         <div className="flex items-center justify-between">
           
-          {/* Left: TTP Logo Pill + College Finder */}
+          {/* Left: Brand Logo Pill + College Finder */}
           <Link href="/" className="flex items-center gap-3 group">
             <div className="w-9 h-9 rounded-full bg-[#E32636] text-white font-black text-xs flex items-center justify-center shadow-xs transition-transform group-hover:scale-105">
-              TTP
+              BW
             </div>
             <div className="flex items-center gap-1.5 text-white">
               <span className="text-base font-bold tracking-tight">College Finder</span>
@@ -122,37 +122,6 @@ export function Navbar() {
                   className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-72 rounded-2xl bg-white border border-[#E2DDD2] shadow-2xl p-2 z-50 text-[#172126]"
                 >
                   <Link
-                    href="/tools/cap-option-form"
-                    onClick={() => setToolsDropdownOpen(false)}
-                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F7F5EF] transition-colors group"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-[#E4EDE6] text-[#123C35] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#123C35] group-hover:text-[#D9F36D] transition-colors">
-                      <Compass className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-[#172126]">CAP Option Form</span>
-                        <span className="px-1.5 py-0.5 text-[9px] font-black uppercase rounded bg-[#D9F36D] text-[#123C35]">Flagship</span>
-                      </div>
-                      <p className="text-[11px] text-[#556960] mt-0.5">DTE simulator, choice codes & preference builder</p>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/tools/roi-calculator"
-                    onClick={() => setToolsDropdownOpen(false)}
-                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F7F5EF] transition-colors group"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-[#E4EDE6] text-[#123C35] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#123C35] group-hover:text-[#D9F36D] transition-colors">
-                      <Calculator className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-bold text-[#172126]">Fees & ROI Calculator</span>
-                      <p className="text-[11px] text-[#556960] mt-0.5">Calculate total investment, loan EMI & payback time</p>
-                    </div>
-                  </Link>
-
-                  <Link
                     href="/#compare"
                     onClick={() => setToolsDropdownOpen(false)}
                     className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F7F5EF] transition-colors group"
@@ -193,7 +162,7 @@ export function Navbar() {
                 pathname === '/mentorship' ? 'text-[#D9F36D]' : 'text-white/80 hover:text-white'
               }`}
             >
-              Mentorship
+              Admission Counseling
             </Link>
           </nav>
 
