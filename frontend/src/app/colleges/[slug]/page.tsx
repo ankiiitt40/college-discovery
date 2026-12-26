@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { CutoffTrendChart } from '@/components/charts/CutoffTrendChart';
 import { ProgrammeApplyButton } from '@/components/applications/ProgrammeApplyButton';
+import { AddToCartButton } from '@/components/cart/AddToCartButton';
 
 interface CollegePageProps {
   params: {
@@ -294,7 +295,16 @@ export default async function CollegeProfilePage({ params }: CollegePageProps) {
 
               {/* Programme-Specific Apply CTA */}
               <div className="pt-2 border-t border-gray-100">
-                <ProgrammeApplyButton college={college} programme={prog} placement="college_profile_programme" />
+                <div className="flex flex-wrap items-center gap-2">
+                  <AddToCartButton
+                    collegeId={college.id}
+                    collegeName={college.name}
+                    shortCode={college.short_code || college.name.slice(0, 8)}
+                    city={college.city}
+                    programmeName={prog.degree_type}
+                  />
+                  <ProgrammeApplyButton college={college} programme={prog} placement="college_profile_programme" />
+                </div>
               </div>
             </div>
           ))}

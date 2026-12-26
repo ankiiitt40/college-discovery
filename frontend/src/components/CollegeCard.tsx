@@ -323,33 +323,6 @@ export function CollegeCard({
                   <Scale className="w-3.5 h-3.5" />
                 </button>
               )}
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  const { items, addItem, removeItem, setOpen } = useCollegeCartStore.getState();
-                  const inCart = items.some((i) => i.collegeId === college.id);
-                  if (inCart) {
-                    removeItem(college.id);
-                    info(`Removed ${college.short_code || college.name} from Cart`);
-                  } else {
-                    addItem({
-                      collegeId: college.id,
-                      collegeName: college.name,
-                      shortCode: college.short_code || college.name.slice(0, 8),
-                      city: college.city,
-                      programmeName: primaryProgramme?.degree_type,
-                    });
-                    success(`Added ${college.short_code || college.name} to Brightwayz Cart`);
-                    setOpen(true);
-                  }
-                }}
-                className="px-2.5 py-2 rounded-lg bg-[#D9F36D] text-[#123C35] border border-[#123C35]/20 text-xs font-extrabold hover:bg-[#c8e358] transition-all active:scale-95 inline-flex items-center gap-1"
-                title="Add to Brightwayz Cart"
-              >
-                <ShoppingBag className="w-3.5 h-3.5" />
-                <span>+ Cart</span>
-              </button>
               <Link
                 href={`/colleges/${college.slug}`}
                 className="px-3 py-2 rounded-lg bg-[#FAF8F5] border border-[#E2DDD2] text-[#123C35] text-xs font-semibold hover:bg-[#EFECE4] transition-all active:scale-95 inline-flex items-center gap-1"
@@ -357,45 +330,37 @@ export function CollegeCard({
                 <span>Details</span>
                 <ArrowRight className="w-3 h-3" />
               </Link>
-              <button
-                type="button"
-                disabled={ctaConfig.disabled}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (ctaConfig.variant === 'external' && ctaConfig.campaign?.official_apply_url) {
-                    window.open(ctaConfig.campaign.official_apply_url, '_blank', 'noopener,noreferrer');
-                    return;
-                  }
-                  if (ctaConfig.variant === 'cap' && !ctaConfig.campaign) {
-                    openApplicationDrawer({
-                      college,
-                      programme: directOrPrimaryProg,
-                      campaign: null,
-                      ctaPlacement: 'card_cap_assistance',
-                      sourcePage: typeof window !== 'undefined' ? window.location.pathname : 'colleges',
-                    });
-                    return;
-                  }
-                  openApplicationDrawer({
-                    college,
-                    programme: directOrPrimaryProg,
-                    campaign: ctaConfig.campaign,
-                    ctaPlacement: 'card_apply_cta',
-                    sourcePage: typeof window !== 'undefined' ? window.location.pathname : 'colleges',
-                  });
-                }}
-                className={`px-3 py-2 rounded-lg text-xs font-extrabold transition-all active:scale-95 inline-flex items-center gap-1 shadow-xs ${
-                  ctaConfig.disabled
-                    ? 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
-                    : ctaConfig.variant === 'cap'
-                    ? 'bg-[#123C35] text-white hover:bg-[#1B544B]'
-                    : 'bg-[#D9F36D] text-[#123C35] hover:bg-[#cce856] border border-[#123C35]/15'
-                }`}
-              >
-                <span>{ctaConfig.label === 'View CAP Process' ? 'CAP Guide' : ctaConfig.label}</span>
-                {!ctaConfig.disabled && <ArrowUpRight className="w-3.5 h-3.5" />}
-              </button>
             </div>
+          </div>
+
+          {/* Dedicated Full-Width Add to Cart Row */}
+          <div className="px-5 pb-4">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                const { items, addItem, removeItem, setOpen } = useCollegeCartStore.getState();
+                const inCart = items.some((i) => i.collegeId === college.id);
+                if (inCart) {
+                  removeItem(college.id);
+                  info(`Removed ${college.short_code || college.name} from Cart`);
+                } else {
+                  addItem({
+                    collegeId: college.id,
+                    collegeName: college.name,
+                    shortCode: college.short_code || college.name.slice(0, 8),
+                    city: college.city,
+                    programmeName: primaryProgramme?.degree_type,
+                  });
+                  success(`Added ${college.short_code || college.name} to Brightwayz Cart`);
+                  setOpen(true);
+                }
+              }}
+              className="w-full py-2.5 px-4 rounded-xl bg-[#123C35] hover:bg-[#1B544B] text-white text-xs font-extrabold flex items-center justify-center gap-2 transition-all active:scale-98 shadow-xs"
+            >
+              <ShoppingBag className="w-3.5 h-3.5 text-[#D9F36D]" />
+              <span>Add to Cart</span>
+            </button>
           </div>
         </div>
 
