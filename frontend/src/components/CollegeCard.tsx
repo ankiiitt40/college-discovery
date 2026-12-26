@@ -282,7 +282,7 @@ export function CollegeCard({
               onClick={() => setIsFlipped(true)}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-ttp-forest hover:text-ttp-forestLight transition-colors"
             >
-              <span>Editorial verdict</span>
+              <span>Quick Review</span>
               <RotateCw className="w-3.5 h-3.5 text-ttp-muted" />
             </button>
 

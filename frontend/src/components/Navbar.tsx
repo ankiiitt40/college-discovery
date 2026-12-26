@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, ArrowUpRight, User, LogOut, LayoutDashboard, Bookmark, Layers, Settings, Shield, ChevronDown, Calculator, Compass, Sparkles, GraduationCap } from 'lucide-react';
+import { Menu, X, ArrowUpRight, User, LogOut, LayoutDashboard, Bookmark, Layers, Settings, Shield, ChevronDown, Calculator, Compass, Sparkles, GraduationCap, Scale } from 'lucide-react';
 import { authFetch } from '@/lib/authFetch';
 import { useToast } from '@/components/Toast';
 import { purgePrivateQueryCache } from '@/components/QueryProvider';
@@ -144,7 +144,7 @@ export function Navbar() {
                     className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F7F5EF] transition-colors group"
                   >
                     <div className="w-8 h-8 rounded-lg bg-[#E4EDE6] text-[#123C35] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#123C35] group-hover:text-[#D9F36D] transition-colors">
-                      <Sparkles className="w-4 h-4" />
+                      <Scale className="w-4 h-4" />
                     </div>
                     <div>
                       <span className="text-xs font-bold text-[#172126]">College Comparison</span>
