@@ -77,13 +77,18 @@ export function Navbar() {
       <header className="pointer-events-auto w-full max-w-6xl rounded-[28px] bg-[#123C35]/95 backdrop-blur-xl border border-white/10 shadow-[0_16px_36px_-4px_rgba(18,60,53,0.4)] px-5 sm:px-8 py-3.5 transition-shadow duration-300">
         <div className="flex items-center justify-between">
           
-          {/* Left: Brand Logo Pill + College Finder */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-full bg-[#E32636] text-white font-black text-xs flex items-center justify-center shadow-xs transition-transform group-hover:scale-105">
-              BW
+          {/* Left: Stylish Brightwayz Logo + Brand Name */}
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#D9F36D] text-[#123C35] flex items-center justify-center shadow-md shadow-black/20 transition-transform group-hover:scale-105">
+              <GraduationCap className="w-5 h-5 stroke-[2.5]" />
             </div>
-            <div className="flex items-center gap-1.5 text-white">
-              <span className="text-base font-bold tracking-tight">College Finder</span>
+            <div className="flex flex-col leading-none">
+              <span className="text-base font-black tracking-tight text-white">
+                Bright<span className="text-[#D9F36D]">wayz</span>
+              </span>
+              <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/65">
+                College Finder
+              </span>
             </div>
           </Link>
 
