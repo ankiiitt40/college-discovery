@@ -157,6 +157,99 @@ export function CollegesDirectory({ colleges }: CollegesDirectoryProps) {
 
   return (
     <div className="space-y-6">
+      {/* Top Horizontal Search, Filters & Sort Bar */}
+      <div className="bg-white rounded-2xl border border-[#E2DDD2] p-4 shadow-xs space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+          <div className="lg:col-span-2 relative">
+            <Search className="w-3.5 h-3.5 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search college or city..."
+              className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#E2DDD2] outline-none focus:border-[#123C35]"
+            />
+          </div>
+          <select
+            value={selectedCity}
+            onChange={(e) => setSelectedCity(e.target.value)}
+            className="px-3 py-2 rounded-xl border border-[#E2DDD2] bg-white font-semibold"
+          >
+            <option value="All">City: Any</option>
+            {cities.map((ct) => (
+              <option key={ct} value={ct}>{ct}</option>
+            ))}
+          </select>
+          <select
+            value={selectedExam}
+            onChange={(e) => setSelectedExam(e.target.value)}
+            className="px-3 py-2 rounded-xl border border-[#E2DDD2] bg-white font-semibold"
+          >
+            <option value="All">Exam: Any</option>
+            {['MAH MBA CET', 'CAT', 'XAT', 'CMAT', 'GMAT', 'MAT'].map((ex) => (
+              <option key={ex} value={ex}>{ex}</option>
+            ))}
+          </select>
+          <select
+            value={feeCeiling}
+            onChange={(e) => setFeeCeiling(e.target.value)}
+            className="px-3 py-2 rounded-xl border border-[#E2DDD2] bg-white font-semibold"
+          >
+            <option value="All">Fee: Any</option>
+            <option value="5">Under ₹5L</option>
+            <option value="10">Under ₹10L</option>
+            <option value="15">Under ₹15L</option>
+            <option value="25">Under ₹25L</option>
+          </select>
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as any)}
+            className="px-3 py-2 rounded-xl border border-[#E2DDD2] bg-white font-semibold"
+          >
+            <option value="curated">Sort: Curated</option>
+            <option value="fee_asc">Sort: Fee ↑</option>
+            <option value="avg_desc">Sort: Average ↓</option>
+            <option value="roi_desc">Sort: ROI ↓</option>
+          </select>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#EFECE4] text-xs">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-bold text-[#556960] mr-1">{filteredColleges.length} colleges</span>
+            {['All', 'MMS', 'PGDM', 'MBA'].map((course) => (
+              <button
+                key={course}
+                type="button"
+                onClick={() => setSelectedCourse(course)}
+                className={`px-2.5 py-1 rounded-full font-bold border transition ${
+                  selectedCourse === course
+                    ? 'bg-[#123C35] text-white border-[#123C35]'
+                    : 'bg-[#F7F5EF] text-[#556960] border-[#E2DDD2] hover:border-[#123C35]'
+                }`}
+              >
+                {course === 'All' ? 'All Courses' : course}
+              </button>
+            ))}
+          </div>
+          {(searchTerm || selectedCity !== 'All' || selectedExam !== 'All' || feeCeiling !== 'All' || selectedCourse !== 'All' || sortBy !== 'curated') && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchTerm('');
+                setSelectedCity('All');
+                setSelectedExam('All');
+                setFeeCeiling('All');
+                setSelectedCourse('All');
+                setSortBy('curated');
+              }}
+              className="text-[11px] font-bold text-[#E32636] hover:underline"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* Original 3-Column College Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredColleges.map((college) => {
