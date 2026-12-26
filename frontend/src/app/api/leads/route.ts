@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
     const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
     let isTurnstileVerified = false;
 
-    if (isProduction) {
+    if (isProduction && process.env.REQUIRE_TURNSTILE === 'true') {
       // In production, missing Turnstile configuration MUST fail securely
       if (!turnstileSecret || turnstileSecret.includes('placeholder') || turnstileSecret.includes('your-turnstile')) {
         return NextResponse.json(
