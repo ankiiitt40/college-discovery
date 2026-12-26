@@ -79,14 +79,14 @@ export function Navbar() {
           
           {/* Left: Stylish Brightwayz Logo + Brand Name */}
           <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-[#D9F36D] text-[#123C35] flex items-center justify-center shadow-md shadow-black/20 transition-transform group-hover:scale-105">
+            <div className="w-9 h-9 rounded-xl bg-[#F7F5EF] text-[#E32636] ring-2 ring-[#D9F36D]/70 flex items-center justify-center shadow-md shadow-black/25 transition-transform group-hover:scale-105">
               <GraduationCap className="w-5 h-5 stroke-[2.5]" />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="text-base font-black tracking-tight text-white">
+              <span className="text-base font-black tracking-tight text-[#F7F5EF]">
                 Bright<span className="text-[#D9F36D]">wayz</span>
               </span>
-              <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/65">
+              <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#F7F5EF]/75">
                 College Finder
               </span>
             </div>
