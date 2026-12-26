@@ -158,11 +158,12 @@ export function Navbar() {
 
             <Link
               href="/mentorship"
-              className={`text-sm font-semibold tracking-wide transition-colors ${
+              className={`text-sm font-semibold tracking-wide transition-colors flex items-center gap-1.5 ${
                 pathname === '/mentorship' ? 'text-[#D9F36D]' : 'text-white/80 hover:text-white'
               }`}
             >
-              Admission Counseling
+              <span>Admission Counseling</span>
+              <span className="px-1.5 py-0.5 rounded bg-[#D9F36D] text-[#123C35] text-[9px] font-black uppercase">Free</span>
             </Link>
           </nav>
 
