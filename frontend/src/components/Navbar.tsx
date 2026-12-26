@@ -77,6 +77,18 @@ export function Navbar() {
       <header className="pointer-events-auto w-full max-w-6xl rounded-[28px] bg-[#123C35]/95 backdrop-blur-xl border border-white/10 shadow-[0_16px_36px_-4px_rgba(18,60,53,0.4)] px-5 sm:px-8 py-3.5 transition-shadow duration-300">
         <div className="flex items-center justify-between">
           
+          {/* Tilted Scholar Cap perched on top-left corner of Navbar */}
+          <svg
+            viewBox="0 0 64 48"
+            className="hidden sm:block w-11 h-9 absolute -top-4 -left-2 -rotate-12 pointer-events-none drop-shadow-md z-10"
+            aria-hidden="true"
+          >
+            <polygon points="32,4 60,16 32,28 4,16" fill="#D9F36D" stroke="#123C35" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M16,22 L16,34 C16,38 48,38 48,34 L48,22" fill="#1B544B" stroke="#D9F36D" strokeWidth="1.8" />
+            <line x1="54" y1="18" x2="54" y2="33" stroke="#E32636" strokeWidth="2.5" strokeLinecap="round" />
+            <circle cx="54" cy="35" r="3" fill="#E32636" />
+          </svg>
+
           {/* Left: Stylish Brightwayz Logo + Brand Name */}
           <Link href="/" className="flex items-center gap-2.5 group shrink-0">
             <div className="w-9 h-9 rounded-xl bg-[#F7F5EF] text-[#E32636] ring-2 ring-[#D9F36D]/70 flex items-center justify-center shadow-md shadow-black/25 transition-transform group-hover:scale-105">
