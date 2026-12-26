@@ -25,11 +25,11 @@ export default function AdmissionCounselingPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          studentName: fullName.trim(),
+          fullName: fullName.trim(),
           phone: phone.trim(),
           email: email.trim() || undefined,
-          city: city.trim() || 'Mumbai',
           exam: examInterest,
+          score: `City: ${city.trim() || 'Mumbai'}`,
           collegeName: 'Brightwayz Admission Counseling',
           programmeName: 'Free 1-on-1 Advisory',
           ttpConsent: true,
