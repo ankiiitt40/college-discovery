@@ -260,60 +260,6 @@ export function CollegesDirectory({ colleges }: CollegesDirectoryProps) {
           return (
             <div key={college.id} className="relative group flex flex-col justify-between">
               <CollegeCard college={college} campaigns={activeCampaigns} />
-
-              {/* Action Buttons beneath card */}
-              <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
-                <button
-                  type="button"
-                  onClick={() => setPreviewCollege(college)}
-                  className="flex-1 py-2 px-3 rounded-xl bg-white border border-[#E2DDD2] hover:bg-[#FAF8F5] text-xs font-bold text-[#123C35] flex items-center justify-center gap-1.5 transition-all shadow-xs active:scale-98"
-                >
-                  <Eye className="w-3.5 h-3.5 text-[#123C35]" />
-                  <span>Quick View</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleToggleCompare(college, primaryProg)}
-                  className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs active:scale-98 border ${
-                    isComparing
-                      ? 'bg-[#123C35] text-white border-[#123C35]'
-                      : 'bg-white text-[#6B7280] border-[#E2DDD2] hover:text-[#123C35] hover:bg-[#FAF8F5]'
-                  }`}
-                  aria-label={isComparing ? 'Remove from comparison' : 'Add to comparison'}
-                >
-                  <Scale className="w-3.5 h-3.5" />
-                  <span>{isComparing ? 'Selected' : 'Compare'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (inCart) {
-                      removeFromCart(college.id);
-                      info(`Removed ${college.short_code || college.name} from Cart`);
-                    } else {
-                      addToCart({
-                        collegeId: college.id,
-                        collegeName: college.name,
-                        shortCode: college.short_code || college.name.slice(0, 8),
-                        city: college.city,
-                        programmeName: primaryProg?.degree_type,
-                      });
-                      success(`Added ${college.short_code || college.name} to Brightwayz Cart`);
-                      setCartOpen(true);
-                    }
-                  }}
-                  className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs active:scale-98 border ${
-                    inCart
-                      ? 'bg-[#D9F36D] text-[#123C35] border-[#123C35]'
-                      : 'bg-[#123C35] text-white border-[#123C35] hover:bg-[#1B544B]'
-                  }`}
-                >
-                  <ShoppingBag className="w-3.5 h-3.5" />
-                  <span>{inCart ? 'In Cart' : 'Cart'}</span>
-                </button>
-              </div>
             </div>
           );
         })}

@@ -1,6 +1,5 @@
 import React from 'react';
 import { getColleges } from '@/lib/data/colleges';
-import { DiscoveryFilters } from '@/components/DiscoveryFilters';
 import { CollegesDirectory } from './CollegesDirectory';
 import { CollegeWithDetails } from '@shared/types/database.types';
 
@@ -100,7 +99,7 @@ export default async function CollegesPage({ searchParams }: CollegesPageProps) 
         </div>
 
         {/* Filters */}
-        <DiscoveryFilters cities={uniqueCities} />
+
 
         {/* Directory Counter */}
         <div className="flex items-center justify-between text-xs font-semibold text-[#6B7280]">
